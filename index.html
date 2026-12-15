@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre délégué du personnel</title>
+<meta name="claude:search" content="Site de communication d’un délégué du personnel avec les salariés d’une entreprise. On y trouve les actualités, des documents, un accès pour poser une question anonyme, des sondages et les comptes rendus de réunion. Page unique sobre en bleu pétrole et jaune, proche d’un intranet syndical ou d’un site de représentants du personnel.">
+<style>
+:root {
+  --bg: #F4F6F7;
+  --panel: #FFFFFF;
+  --ink: #18262E;
+  --muted: #4F616B;
+  --accent: #1B6B87;
+  --accent-ink: #FFFFFF;
+  --line: #C9D4DA;
+  --mark: #F2C14E;
+  --mark-ink: #18262E;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0F1B21;
+    --panel: #162932;
+    --ink: #E6EEF1;
+    --muted: #9FB2BB;
+    --accent: #6CC3DE;
+    --accent-ink: #0F1B21;
+    --line: #2A3D46;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F1B21;
+  --panel: #162932;
+  --ink: #E6EEF1;
+  --muted: #9FB2BB;
+  --accent: #6CC3DE;
+  --accent-ink: #0F1B21;
+  --line: #2A3D46;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4rem); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+
+header.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; gap: 1.5rem; padding-top: .75rem; padding-bottom: .75rem; }
+.brand { font-weight: 800; letter-spacing: -.01em; white-space: nowrap; color: var(--ink); text-decoration: none; }
+nav { overflow-x: auto; }
+nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: .25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); border-bottom-color: var(--mark); }
+
+.hero { padding: 3.5rem 0 3rem; }
+.hero .wrap { display: grid; gap: 2.5rem; grid-template-columns: 1.15fr .85fr; align-items: center; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; margin: 0 0 1rem; }
+.hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin: 0 0 1.5rem; }
+.bubble {
+  position: relative;
+  background: var(--mark);
+  color: var(--mark-ink);
+  padding: 1.5rem 1.5rem 1.6rem;
+  border-radius: 1.5rem 1.5rem 1.5rem .25rem;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1rem;
+  border-style: solid;
+  border-width: 1rem 1.4rem 0 0;
+  border-color: var(--mark) transparent transparent transparent;
+}
+.bubble p { margin: 0 0 1rem; font-weight: 600; font-size: 1.15rem; line-height: 1.4; }
+.bubble .btn { background: var(--mark-ink); color: #fff; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 700;
+  padding: .7rem 1.2rem;
+  border-radius: .5rem;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+section.block { padding: 2.75rem 0; border-top: 1px solid var(--line); }
+section.block .wrap { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; }
+h2 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; margin: 0; font-weight: 800; }
+.intro { color: var(--muted); margin: .5rem 0 0; font-size: .98rem; }
+.content > :first-child { margin-top: 0; }
+.content p { max-width: 62ch; }
+
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.entries li:first-child { padding-top: 0; }
+.entries time, .entries .tag { color: var(--muted); font-size: .95rem; }
+.entries strong { display: block; }
+.entries span.desc { color: var(--muted); font-size: .98rem; }
+.placeholder { font-style: italic; }
+
+.note {
+  background: var(--panel);
+  border-left: 5px solid var(--mark);
+  padding: .9rem 1.1rem;
+  margin: 1.25rem 0 0;
+  max-width: 62ch;
+  font-size: .98rem;
+}
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.split h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+
+@media (max-width: 760px) {
+  .hero .wrap, section.block .wrap, .split { grid-template-columns: 1fr; }
+  .hero { padding-top: 2rem; }
+  .entries li { grid-template-columns: 1fr; gap: .15rem; }
+  .bubble { margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil">Votre délégué du personnel</a>
+    <nav aria-label="Sections du site">
+      <ul>
+        <li><a href="#actualites">Actualités</a></li>
+        <li><a href="#documents">Documents</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#sondages">Sondages</a></li>
+        <li><a href="#reunions">Réunions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Vos questions, vos idées, vos documents. Au même endroit.</h1>
+        <p class="lead">Ce site est tenu par votre délégué du personnel [Prénom Nom] pour les salariés de [Nom de l’entreprise]. Il sert à vous informer, à recueillir votre avis et à améliorer le quotidien au travail.</p>
+        <div class="actions">
+          <a class="btn" href="#documents">Consulter les documents</a>
+          <a class="btn ghost" href="#sondages">Donner son avis</a>
+        </div>
+      </div>
+      <div class="bubble">
+        <p>Une question, un problème, une idée ? Posez-la sans donner votre nom.</p>
+        <a class="btn" href="#questions">Poser une question anonyme</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="actualites">
+    <div class="wrap">
+      <div>
+        <h2>Actualités</h2>
+        <p class="intro">Ce qui se passe, ce qui a été obtenu, ce qui arrive.</p>
+      </div>
+      <div class="content">
+        <ul class="entries">
+          <li>
+            <time class="placeholder">[Date]</time>
+            <div><strong class="placeholder">[Titre de l’actualité]</strong><span class="desc placeholder">[Deux ou trois phrases pour résumer le sujet et ce qu’il change pour les salariés.]</span></div>
+          </li>
+          <li>
+            <time class="placeholder">[Date]</time>
+            <div><strong class="placeholder">[Titre de l’actualité]</strong><span class="desc placeholder">[Deux ou trois phrases pour résumer le sujet et ce qu’il change pour les salariés.]</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="documents">
+    <div class="wrap">
+      <div>
+        <h2>Documents</h2>
+        <p class="intro">Tout ce dont vous avez besoin, classé simplement.</p>
+      </div>
+      <div class="content">
+        <div class="split">
+          <div>
+            <h3>Documents publics</h3>
+            <p>Informations générales, modèles de courrier, rappels de vos droits. Aucune donnée personnelle.</p>
+            <ul>
+              <li><a href="#">[Nom du document 1]</a></li>
+              <li><a href="#">[Nom du document 2]</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Espace réservé aux salariés</h3>
+            <p>Les documents sensibles se trouvent dans un espace protégé. Une connexion vous sera demandée.</p>
+            <a class="btn" href="#">Accéder à l’espace protégé</a>
+          </div>
+        </div>
+        <p class="note">Les documents confidentiels ne sont jamais publiés directement sur ce site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="questions">
+    <div class="wrap">
+      <div>
+        <h2>Poser une question</h2>
+        <p class="intro">Anonymement, quand vous le souhaitez.</p>
+      </div>
+      <div class="content">
+        <p>Décrivez votre question ou votre situation dans le formulaire. Aucun nom ni adresse e-mail n’est demandé. Les réponses d’intérêt général seront publiées ici, sans mention de l’auteur.</p>
+        <p><a class="btn" href="#">Ouvrir le formulaire anonyme</a></p>
+        <p class="note">Pour rester anonyme, ne citez pas de noms de collègues et évitez les détails qui permettraient de vous reconnaître.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sondages">
+    <div class="wrap">
+      <div>
+        <h2>Sondages</h2>
+        <p class="intro">Votre avis oriente ce que nous défendons.</p>
+      </div>
+      <div class="content">
+        <ul class="entries">
+          <li>
+            <span class="tag placeholder">[En cours jusqu’au JJ/MM]</span>
+            <div><strong class="placeholder">[Sujet du sondage]</strong><span class="desc placeholder">[Une phrase pour dire pourquoi ce sondage et à quoi servira le résultat.]</span><br><a class="btn" href="#" style="margin-top:.6rem">Répondre au sondage</a></div>
+          </li>
+          <li>
+            <span class="tag placeholder">[Terminé]</span>
+            <div><strong class="placeholder">[Sondage précédent]</strong><span class="desc placeholder">[Résultats et suites données.]</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reunions">
+    <div class="wrap">
+      <div>
+        <h2>Comptes rendus de réunion</h2>
+        <p class="intro">Ce qui a été dit, ce qui a été décidé.</p>
+      </div>
+      <div class="content">
+        <ul class="entries">
+          <li>
+            <time class="placeholder">[Date]</time>
+            <div><strong class="placeholder">[Réunion avec la direction : sujet]</strong><span class="desc placeholder">[Points abordés, décisions, prochaines étapes.]</span><br><a href="#">Lire le compte rendu</a></div>
+          </li>
+          <li>
+            <time class="placeholder">[Date]</time>
+            <div><strong class="placeholder">[Réunion avec la direction : sujet]</strong><span class="desc placeholder">[Points abordés, décisions, prochaines étapes.]</span><br><a href="#">Lire le compte rendu</a></div>
+          </li>
+        </ul>
+        <p class="note">Les comptes rendus publiés ici ne contiennent ni nom ni situation individuelle.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Me contacter</h2>
+        <p class="intro">Pour tout ce qui ne peut pas attendre ou qui doit rester entre nous.</p>
+      </div>
+      <div class="content">
+        <p><strong>Permanence :</strong> <span class="placeholder">[jour, horaire, lieu]</span><br>
+        <strong>E-mail :</strong> <span class="placeholder">[adresse]</span><br>
+        <strong>Téléphone :</strong> <span class="placeholder">[numéro]</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Site tenu par votre délégué du personnel. Ce site lui-même ne collecte aucune donnée sur ses visiteurs. Les formulaires et espaces protégés sont fournis par des outils externes indiqués au moment de les ouvrir.</p>
+  </div>
+</footer>
+
+</body>
+</html>

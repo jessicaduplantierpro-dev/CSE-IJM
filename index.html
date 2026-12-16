@@ -149,9 +149,48 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
   .bubble { margin-bottom: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.btn.off{background:transparent;color:var(--muted);border:2px dashed var(--line);cursor:default}
+.btn.off:hover{filter:none}
+.entries li.vide{display:block;color:var(--muted)}
 </style>
 </head>
 <body>
+<script>
+/* ============================================================
+   CONTENU À MODIFIER : tout ce que tu peux changer est ici.
+   - Modifie uniquement le texte entre guillemets "…".
+   - Colle un lien (commençant par https://) entre les guillemets.
+   - Pour ajouter un élément : retire les // devant l’exemple, ou copie
+     une ligne entière { … }, puis garde la virgule à la fin.
+   - Mets le plus récent en premier. Pour supprimer : efface la ligne.
+   ============================================================ */
+const C = {
+  delegue: "[Prénom Nom]",
+  entreprise: "[Nom de l’entreprise]",
+
+  lienQuestionAnonyme: "",   // lien de ton formulaire Google Forms « question anonyme »
+  lienEspaceProtege: "",     // lien de l’espace réservé aux salariés
+
+  actualites: [
+    // { date: "12 janvier 2027", titre: "Titre de l’actualité", texte: "Deux phrases de résumé." },
+  ],
+  documents: [
+    // { nom: "Nom du document", lien: "https://..." },
+  ],
+  sondages: [
+    // { statut: "En cours jusqu’au 31 janvier", titre: "Sujet du sondage", texte: "Pourquoi ce sondage.", lien: "https://forms.gle/..." },
+  ],
+  reunions: [
+    // { date: "12 janvier 2027", titre: "Réunion avec la direction : sujet", texte: "Points abordés.", lien: "https://..." },
+  ],
+
+  permanence: "",   // exemple : "Le jeudi de 12 h à 13 h, salle 2"
+  email: "",
+  telephone: ""
+};
+/* ===================== FIN DU CONTENU À MODIFIER ===================== */
+</script>
+<noscript><p class="wrap">Ce site a besoin de JavaScript pour afficher son contenu.</p></noscript>
 
 <header class="top">
   <div class="wrap">
@@ -174,7 +213,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
     <div class="wrap">
       <div>
         <h1>Vos questions, vos idées, vos documents. Au même endroit.</h1>
-        <p class="lead">Ce site est tenu par votre délégué du personnel [Prénom Nom] pour les salariés de [Nom de l’entreprise]. Il sert à vous informer, à recueillir votre avis et à améliorer le quotidien au travail.</p>
+        <p class="lead">Ce site est tenu par votre délégué du personnel <span data-k="delegue"></span> pour les salariés de <span data-k="entreprise"></span>. Il sert à vous informer, à recueillir votre avis et à améliorer le quotidien au travail.</p>
         <div class="actions">
           <a class="btn" href="#documents">Consulter les documents</a>
           <a class="btn ghost" href="#sondages">Donner son avis</a>
@@ -194,16 +233,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
         <p class="intro">Ce qui se passe, ce qui a été obtenu, ce qui arrive.</p>
       </div>
       <div class="content">
-        <ul class="entries">
-          <li>
-            <time class="placeholder">[Date]</time>
-            <div><strong class="placeholder">[Titre de l’actualité]</strong><span class="desc placeholder">[Deux ou trois phrases pour résumer le sujet et ce qu’il change pour les salariés.]</span></div>
-          </li>
-          <li>
-            <time class="placeholder">[Date]</time>
-            <div><strong class="placeholder">[Titre de l’actualité]</strong><span class="desc placeholder">[Deux ou trois phrases pour résumer le sujet et ce qu’il change pour les salariés.]</span></div>
-          </li>
-        </ul>
+        <ul class="entries" id="actualites-liste"></ul>
       </div>
     </div>
   </section>
@@ -219,15 +249,12 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
           <div>
             <h3>Documents publics</h3>
             <p>Informations générales, modèles de courrier, rappels de vos droits. Aucune donnée personnelle.</p>
-            <ul>
-              <li><a href="#">[Nom du document 1]</a></li>
-              <li><a href="#">[Nom du document 2]</a></li>
-            </ul>
+            <ul id="documents-liste"></ul>
           </div>
           <div>
             <h3>Espace réservé aux salariés</h3>
             <p>Les documents sensibles se trouvent dans un espace protégé. Une connexion vous sera demandée.</p>
-            <a class="btn" href="#">Accéder à l’espace protégé</a>
+            <span id="espace-protege"></span>
           </div>
         </div>
         <p class="note">Les documents confidentiels ne sont jamais publiés directement sur ce site.</p>
@@ -243,7 +270,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
       </div>
       <div class="content">
         <p>Décrivez votre question ou votre situation dans le formulaire. Aucun nom ni adresse e-mail n’est demandé. Les réponses d’intérêt général seront publiées ici, sans mention de l’auteur.</p>
-        <p><a class="btn" href="#">Ouvrir le formulaire anonyme</a></p>
+        <p id="question-lien"></p>
         <p class="note">Pour rester anonyme, ne citez pas de noms de collègues et évitez les détails qui permettraient de vous reconnaître.</p>
       </div>
     </div>
@@ -256,16 +283,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
         <p class="intro">Votre avis oriente ce que nous défendons.</p>
       </div>
       <div class="content">
-        <ul class="entries">
-          <li>
-            <span class="tag placeholder">[En cours jusqu’au JJ/MM]</span>
-            <div><strong class="placeholder">[Sujet du sondage]</strong><span class="desc placeholder">[Une phrase pour dire pourquoi ce sondage et à quoi servira le résultat.]</span><br><a class="btn" href="#" style="margin-top:.6rem">Répondre au sondage</a></div>
-          </li>
-          <li>
-            <span class="tag placeholder">[Terminé]</span>
-            <div><strong class="placeholder">[Sondage précédent]</strong><span class="desc placeholder">[Résultats et suites données.]</span></div>
-          </li>
-        </ul>
+        <ul class="entries" id="sondages-liste"></ul>
       </div>
     </div>
   </section>
@@ -277,16 +295,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
         <p class="intro">Ce qui a été dit, ce qui a été décidé.</p>
       </div>
       <div class="content">
-        <ul class="entries">
-          <li>
-            <time class="placeholder">[Date]</time>
-            <div><strong class="placeholder">[Réunion avec la direction : sujet]</strong><span class="desc placeholder">[Points abordés, décisions, prochaines étapes.]</span><br><a href="#">Lire le compte rendu</a></div>
-          </li>
-          <li>
-            <time class="placeholder">[Date]</time>
-            <div><strong class="placeholder">[Réunion avec la direction : sujet]</strong><span class="desc placeholder">[Points abordés, décisions, prochaines étapes.]</span><br><a href="#">Lire le compte rendu</a></div>
-          </li>
-        </ul>
+        <ul class="entries" id="reunions-liste"></ul>
         <p class="note">Les comptes rendus publiés ici ne contiennent ni nom ni situation individuelle.</p>
       </div>
     </div>
@@ -299,9 +308,7 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
         <p class="intro">Pour tout ce qui ne peut pas attendre ou qui doit rester entre nous.</p>
       </div>
       <div class="content">
-        <p><strong>Permanence :</strong> <span class="placeholder">[jour, horaire, lieu]</span><br>
-        <strong>E-mail :</strong> <span class="placeholder">[adresse]</span><br>
-        <strong>Téléphone :</strong> <span class="placeholder">[numéro]</span></p>
+        <p id="contact-infos"></p>
       </div>
     </div>
   </section>
@@ -313,5 +320,51 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--m
   </div>
 </footer>
 
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var ok=function(u){return /^https?:\/\//i.test((u||"").trim())};
+  function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  function btn(txt,url){
+    if(!ok(url))return mk("span","btn off","Bientôt disponible");
+    var a=mk("a","btn",txt);a.href=url.trim();a.target="_blank";a.rel="noopener";return a}
+  function lien(txt,url){
+    if(!ok(url))return mk("span","",txt);
+    var a=mk("a","",txt);a.href=url.trim();a.target="_blank";a.rel="noopener";return a}
+  function ligne(g,t,x,extra){
+    var li=mk("li"),d=mk("div");
+    li.append(mk("time","",g||""),d);
+    d.append(mk("strong","",t||""));
+    if(x)d.append(mk("span","desc",x));
+    if(extra)d.append(document.createElement("br"),extra);
+    return li}
+  function vide(ul,m){ul.append(mk("li","vide",m))}
+  document.querySelectorAll("[data-k]").forEach(function(n){n.textContent=C[n.dataset.k]||""});
+
+  var a=$("actualites-liste");
+  C.actualites.length?C.actualites.forEach(function(i){a.append(ligne(i.date,i.titre,i.texte))}):vide(a,"Aucune actualité pour le moment.");
+
+  var d=$("documents-liste");
+  C.documents.length?C.documents.forEach(function(i){var li=mk("li");li.append(lien(i.nom,i.lien));d.append(li)}):vide(d,"Aucun document pour le moment.");
+
+  var s=$("sondages-liste");
+  C.sondages.length?C.sondages.forEach(function(i){
+    s.append(ligne(i.statut,i.titre,i.texte,ok(i.lien)?btn("Répondre au sondage",i.lien):null))}):vide(s,"Aucun sondage en cours.");
+
+  var r=$("reunions-liste");
+  C.reunions.length?C.reunions.forEach(function(i){
+    r.append(ligne(i.date,i.titre,i.texte,ok(i.lien)?lien("Lire le compte rendu",i.lien):null))}):vide(r,"Aucun compte rendu publié pour le moment.");
+
+  $("question-lien").append(btn("Ouvrir le formulaire anonyme",C.lienQuestionAnonyme));
+  $("espace-protege").append(btn("Accéder à l’espace protégé",C.lienEspaceProtege));
+
+  var c=$("contact-infos"),n=0;
+  function inf(l,v,mail){if(!v)return;if(n++)c.append(document.createElement("br"));
+    c.append(mk("strong","",l+" : "));
+    if(mail&&v.indexOf("@")>0){var m=mk("a","",v);m.href="mailto:"+v;c.append(m)}else c.append(document.createTextNode(v))}
+  inf("Permanence",C.permanence);inf("E-mail",C.email,true);inf("Téléphone",C.telephone);
+  if(!n)c.textContent="Coordonnées bientôt disponibles.";
+})();
+</script>
 </body>
 </html>
